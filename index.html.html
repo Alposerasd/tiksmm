@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>tiksmm • Premium SMM Panel</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial;background:#020617;color:#e5e7eb}
+.container{max-width:900px;margin:30px auto;padding:25px}
+.card{background:linear-gradient(180deg,#020617,#020617) padding-box,linear-gradient(135deg,#22c55e,#3b82f6) border-box;border:1px solid transparent;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.6);padding:25px;margin-bottom:25px}
+.title{font-size:22px;font-weight:800;margin-bottom:15px}
+label{font-weight:600;font-size:14px;margin-bottom:6px;display:block}
+select,input,textarea{width:100%;padding:12px;border-radius:12px;background:#020617;border:1px solid #1f2937;color:#e5e7eb;font-size:14px}
+.note{font-size:13px;color:#9ca3af;margin-top:6px}
+.desc{background:#020617;border:1px dashed #334155;border-radius:12px;padding:14px;font-size:13px;line-height:1.6}
+.row{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+.price{font-size:20px;font-weight:800}
+.btn{background:linear-gradient(135deg,#22c55e,#16a34a);border:none;color:#020617;border-radius:14px;padding:14px 20px;font-weight:800;cursor:pointer}
+.badge{display:inline-block;background:#22c55e;color:#020617;font-size:11px;padding:4px 10px;border-radius:999px;margin-left:8px;font-weight:700}
+.footer{font-size:13px;color:#9ca3af;margin-top:10px}
+.support{display:flex;gap:12px;flex-wrap:wrap}
+.support a{flex:1;text-align:center;padding:14px;border-radius:14px;background:#020617;border:1px solid #334155;color:#e5e7eb;text-decoration:none;font-weight:700}
+.update{background:#020617;border-left:4px solid #22c55e;padding:12px;border-radius:10px;font-size:13px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="card">
+    <div class="title">🚀 tiksmm • Premium SMM Panel</div>
+    <div class="note">⚡ Hızlı • 🔒 Güvenli • ✅ Garantili • 💬 WhatsApp Destek</div>
+  </div>
+
+  <div class="card">
+    <div class="title">🛒 Sipariş Oluştur</div>
+
+    <label>📂 Kategori</label>
+    <select>
+      <option>🔥 Güncellemeye Özel Servisler (Aktif)</option>
+    </select><br><br>
+
+    <label>🧩 Servis Seç</label>
+    <select id="service" onchange="calc()">
+      <option value="120" selected>📸 Instagram Takipçi 👑 • Garantili • 1K = 120 TL</option>
+      <option value="120">❤️ Instagram Beğeni ⚡ • Hızlı • 1K = 120 TL</option>
+      <option value="120">🎵 TikTok Takipçi 🚀 • Keşfet • 1K = 120 TL</option>
+      <option value="120">👍 TikTok Beğeni 🔥 • Anında • 1K = 120 TL</option>
+    </select><br><br>
+
+    <label>ℹ️ Açıklama</label>
+    <div class="desc">
+      ✅ 1 Hafta Garantili<br>
+      🔓 Hesabınız herkese açık olmalıdır<br>
+      ⏱️ Başlangıç: 0-30 dakika<br>
+      🌍 Global gönderim<br>
+      ⚠️ İşlem sırasında kullanıcı adı değiştirmeyiniz
+    </div><br>
+
+    <label>🔗 Link / Kullanıcı Adı</label>
+    <input type="text" placeholder="https://instagram.com/..." /><br><br>
+
+    <label>📦 Miktar</label>
+    <input id="qty" type="number" min="500" value="1000" oninput="calc()" />
+    <div class="note">Minimum 500 • Küsüratlı hesaplama aktif</div><br>
+
+    <label>🎁 İndirim Kodu</label>
+    <input id="coupon" type="text" placeholder="HOSGELDIN26" oninput="calc()" />
+
+    <div class="row" style="margin-top:15px">
+      <div id="total" class="price">Fiyat: 120.00 TL</div>
+      <button class="btn" onclick="order()">📲 WhatsApp ile Sipariş</button>
+    </div>
+
+    <div class="footer">💳 IBAN / Havale • 🔐 Kripto (USDT) • Marka: <b>tiksmm</b></div>
+  </div>
+
+  <div class="card">
+    <div class="title">🛟 Destek Sistemi</div>
+    <div class="support">
+      <a href="https://wa.me/905342730223" target="_blank">💬 WhatsApp Canlı Destek</a>
+      <a href="#">📢 Telegram (Yakında)</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="title">📢 Güncellemeler</div>
+    <div class="update">✅ Yeni TikTok servisleri eklendi</div>
+    <div class="update">🔥 Garantili takipçi sistemi!
+    <div class="update">🎁 Hoşgeldin indirimi: HOSGELDIN26</div>
+  </div>
+
+</div>
+
+<script>
+const coupons = {
+  "HOSGELDIN26": 0.10
+};
+
+function calc(){
+  const pricePerK = parseFloat(document.getElementById('service').value);
+  const qty = parseInt(document.getElementById('qty').value || 0);
+  const totalEl = document.getElementById('total');
+  const coupon = document.getElementById('coupon').value.trim().toUpperCase();
+
+  if(qty < 500){
+    totalEl.innerText = 'Minimum 500 adet';
+    return;
+  }
+
+  const pricePerOne = pricePerK / 1000;
+  let total = qty * pricePerOne;
+
+  if(coupons[coupon]){
+    total = total * (1 - coupons[coupon]);
+  }
+
+  totalEl.innerText = 'Fiyat: ' + total.toFixed(2) + ' TL';
+}
+calc();
+
+function order(){
+  const serviceText = document.getElementById('service').options[
+    document.getElementById('service').selectedIndex
+  ].text;
+  const qty = document.getElementById('qty').value;
+  const total = document.getElementById('total').innerText.replace('Fiyat: ','');
+
+  const msg = `Merhaba tiksmm 👋\n\n📌 Hizmet: ${serviceText}\n📦 Miktar: ${qty} adet\n💰 Tutar: ${total}\n\nÖdeme sonrası dekont atacağım.`;
+
+  window.open('https://wa.me/905342730223?text=' + encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
